@@ -20,3 +20,9 @@
 - [x] Criar central e páginas separadas para Instagram, Facebook e YouTube, com formulários e prévias fiéis a cada publicação.
 - [x] Integrar a criação às regras e à carteira existentes, preservando tarefas, códigos e chamados atuais.
 - [ ] Testar validações, criação, prévias e navegação em desktop e celular.
+
+# Conexões sociais do Validador
+
+- [ ] Preparar autorização individual de consulta para Instagram, Facebook e YouTube, sem alterar login e cadastro.
+- [ ] Validar proteção das credenciais e retorno de autorização.
+- [ ] Ativar e testar consultas reais após configurar credenciais e aprovações da Meta e Google (aguarda o usuário).
