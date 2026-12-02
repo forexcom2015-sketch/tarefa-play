@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { metadadosPagina } from "@/lib/seo";
@@ -95,6 +95,7 @@ function PerfilValidador() {
         <h2 className="text-xl font-bold text-foreground">Meu perfil</h2>
         <p className="mt-1 text-sm text-muted-foreground">Consulte sua conta social, interesses, nível e indicações.</p>
       </div>
+      <Button asChild variant="outline"><Link to="/validador/conexoes">Contas conectadas</Link></Button>
       {erro && <p role="alert" className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">{erro}</p>}
       {mensagem && <p role="status" className="rounded-md border border-border bg-muted p-3 text-sm text-foreground">{mensagem}</p>}
       {carregando ? <p role="status" className="text-sm text-muted-foreground">Carregando perfil...</p> : (

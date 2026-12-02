@@ -33,3 +33,5 @@ use the editor.
 - Role-gated areas (/validador, /anunciante, /admin) use `ssr: false` + `beforeLoad: exigirPapel(...)` from src/lib/papel.ts; session lives in localStorage so SSR cannot gate.
 - Signup role comes from `perfil` metadata via the `handle_new_user` trigger, limited to validador/anunciante; admin is only granted manually in user_roles.
 - AI-powered admin analysis uses `createServerFn` with `requireSupabaseAuth` plus an explicit `user_roles` admin check; AI Gateway calls live in server-only helpers and return validated structured output, because route guards alone do not protect server functions.
+- Social account connections use independent read-only OAuth server functions with validator-role checks, encrypted server-only tokens bound to user/provider, and atomically consumed expiring state; they never replace signup, approval or app login.
+- Social OAuth redirect origins are explicitly allowlisted; update that list when domains change to prevent authorization-code redirect abuse.

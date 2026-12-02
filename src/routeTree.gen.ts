@@ -28,6 +28,7 @@ import { Route as AnuncianteTarefasRouteImport } from './routes/anunciante.taref
 import { Route as AnuncianteValidacoesRouteImport } from './routes/anunciante.validacoes'
 import { Route as CadastroCompletarRouteImport } from './routes/cadastro.completar'
 import { Route as ValidadorIndexRouteImport } from './routes/validador.index'
+import { Route as ValidadorConexoesRouteImport } from './routes/validador.conexoes'
 import { Route as ValidadorGanhosRouteImport } from './routes/validador.ganhos'
 import { Route as ValidadorMinhasTarefasRouteImport } from './routes/validador.minhas-tarefas'
 import { Route as ValidadorPerfilRouteImport } from './routes/validador.perfil'
@@ -36,6 +37,7 @@ import { Route as AnuncianteCriarInstagramRouteImport } from './routes/anunciant
 import { Route as AnuncianteCriarYoutubeRouteImport } from './routes/anunciante.criar.youtube'
 import { Route as ValidadorExecutarHabilitacaoIdRouteImport } from './routes/validador.executar.$habilitacaoId'
 import { Route as ValidadorTokenHabilitacaoIdRouteImport } from './routes/validador.token.$habilitacaoId'
+import { Route as ApiPublicSocialRedeRetornoRouteImport } from './routes/api.public.social.$rede.retorno'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -132,6 +134,11 @@ const ValidadorIndexRoute = ValidadorIndexRouteImport.update({
   path: '/',
   getParentRoute: () => ValidadorRoute,
 } as any)
+const ValidadorConexoesRoute = ValidadorConexoesRouteImport.update({
+  id: '/conexoes',
+  path: '/conexoes',
+  getParentRoute: () => ValidadorRoute,
+} as any)
 const ValidadorGanhosRoute = ValidadorGanhosRouteImport.update({
   id: '/ganhos',
   path: '/ganhos',
@@ -175,6 +182,12 @@ const ValidadorTokenHabilitacaoIdRoute =
     path: '/token/$habilitacaoId',
     getParentRoute: () => ValidadorRoute,
   } as any)
+const ApiPublicSocialRedeRetornoRoute =
+  ApiPublicSocialRedeRetornoRouteImport.update({
+    id: '/api/public/social/$rede/retorno',
+    path: '/api/public/social/$rede/retorno',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -193,6 +206,7 @@ export interface FileRoutesByFullPath {
   '/anunciante/tarefas': typeof AnuncianteTarefasRoute
   '/anunciante/validacoes': typeof AnuncianteValidacoesRoute
   '/cadastro/completar': typeof CadastroCompletarRoute
+  '/validador/conexoes': typeof ValidadorConexoesRoute
   '/validador/ganhos': typeof ValidadorGanhosRoute
   '/validador/minhas-tarefas': typeof ValidadorMinhasTarefasRoute
   '/validador/perfil': typeof ValidadorPerfilRoute
@@ -204,6 +218,7 @@ export interface FileRoutesByFullPath {
   '/anunciante/criar/youtube': typeof AnuncianteCriarYoutubeRoute
   '/validador/executar/$habilitacaoId': typeof ValidadorExecutarHabilitacaoIdRoute
   '/validador/token/$habilitacaoId': typeof ValidadorTokenHabilitacaoIdRoute
+  '/api/public/social/$rede/retorno': typeof ApiPublicSocialRedeRetornoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -219,6 +234,7 @@ export interface FileRoutesByTo {
   '/anunciante/tarefas': typeof AnuncianteTarefasRoute
   '/anunciante/validacoes': typeof AnuncianteValidacoesRoute
   '/cadastro/completar': typeof CadastroCompletarRoute
+  '/validador/conexoes': typeof ValidadorConexoesRoute
   '/validador/ganhos': typeof ValidadorGanhosRoute
   '/validador/minhas-tarefas': typeof ValidadorMinhasTarefasRoute
   '/validador/perfil': typeof ValidadorPerfilRoute
@@ -230,6 +246,7 @@ export interface FileRoutesByTo {
   '/anunciante/criar/youtube': typeof AnuncianteCriarYoutubeRoute
   '/validador/executar/$habilitacaoId': typeof ValidadorExecutarHabilitacaoIdRoute
   '/validador/token/$habilitacaoId': typeof ValidadorTokenHabilitacaoIdRoute
+  '/api/public/social/$rede/retorno': typeof ApiPublicSocialRedeRetornoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -249,6 +266,7 @@ export interface FileRoutesById {
   '/anunciante/tarefas': typeof AnuncianteTarefasRoute
   '/anunciante/validacoes': typeof AnuncianteValidacoesRoute
   '/cadastro/completar': typeof CadastroCompletarRoute
+  '/validador/conexoes': typeof ValidadorConexoesRoute
   '/validador/ganhos': typeof ValidadorGanhosRoute
   '/validador/minhas-tarefas': typeof ValidadorMinhasTarefasRoute
   '/validador/perfil': typeof ValidadorPerfilRoute
@@ -260,6 +278,7 @@ export interface FileRoutesById {
   '/anunciante/criar/youtube': typeof AnuncianteCriarYoutubeRoute
   '/validador/executar/$habilitacaoId': typeof ValidadorExecutarHabilitacaoIdRoute
   '/validador/token/$habilitacaoId': typeof ValidadorTokenHabilitacaoIdRoute
+  '/api/public/social/$rede/retorno': typeof ApiPublicSocialRedeRetornoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -280,6 +299,7 @@ export interface FileRouteTypes {
     | '/anunciante/tarefas'
     | '/anunciante/validacoes'
     | '/cadastro/completar'
+    | '/validador/conexoes'
     | '/validador/ganhos'
     | '/validador/minhas-tarefas'
     | '/validador/perfil'
@@ -291,6 +311,7 @@ export interface FileRouteTypes {
     | '/anunciante/criar/youtube'
     | '/validador/executar/$habilitacaoId'
     | '/validador/token/$habilitacaoId'
+    | '/api/public/social/$rede/retorno'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -306,6 +327,7 @@ export interface FileRouteTypes {
     | '/anunciante/tarefas'
     | '/anunciante/validacoes'
     | '/cadastro/completar'
+    | '/validador/conexoes'
     | '/validador/ganhos'
     | '/validador/minhas-tarefas'
     | '/validador/perfil'
@@ -317,6 +339,7 @@ export interface FileRouteTypes {
     | '/anunciante/criar/youtube'
     | '/validador/executar/$habilitacaoId'
     | '/validador/token/$habilitacaoId'
+    | '/api/public/social/$rede/retorno'
   id:
     | '__root__'
     | '/'
@@ -335,6 +358,7 @@ export interface FileRouteTypes {
     | '/anunciante/tarefas'
     | '/anunciante/validacoes'
     | '/cadastro/completar'
+    | '/validador/conexoes'
     | '/validador/ganhos'
     | '/validador/minhas-tarefas'
     | '/validador/perfil'
@@ -346,6 +370,7 @@ export interface FileRouteTypes {
     | '/anunciante/criar/youtube'
     | '/validador/executar/$habilitacaoId'
     | '/validador/token/$habilitacaoId'
+    | '/api/public/social/$rede/retorno'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -355,6 +380,7 @@ export interface RootRouteChildren {
   CadastroRoute: typeof CadastroRouteWithChildren
   EntrarRoute: typeof EntrarRoute
   ValidadorRoute: typeof ValidadorRouteWithChildren
+  ApiPublicSocialRedeRetornoRoute: typeof ApiPublicSocialRedeRetornoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -492,6 +518,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ValidadorIndexRouteImport
       parentRoute: typeof ValidadorRoute
     }
+    '/validador/conexoes': {
+      id: '/validador/conexoes'
+      path: '/conexoes'
+      fullPath: '/validador/conexoes'
+      preLoaderRoute: typeof ValidadorConexoesRouteImport
+      parentRoute: typeof ValidadorRoute
+    }
     '/validador/ganhos': {
       id: '/validador/ganhos'
       path: '/ganhos'
@@ -547,6 +580,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/validador/token/$habilitacaoId'
       preLoaderRoute: typeof ValidadorTokenHabilitacaoIdRouteImport
       parentRoute: typeof ValidadorRoute
+    }
+    '/api/public/social/$rede/retorno': {
+      id: '/api/public/social/$rede/retorno'
+      path: '/api/public/social/$rede/retorno'
+      fullPath: '/api/public/social/$rede/retorno'
+      preLoaderRoute: typeof ApiPublicSocialRedeRetornoRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -610,6 +650,7 @@ const CadastroRouteWithChildren = CadastroRoute._addFileChildren(
 )
 
 interface ValidadorRouteChildren {
+  ValidadorConexoesRoute: typeof ValidadorConexoesRoute
   ValidadorGanhosRoute: typeof ValidadorGanhosRoute
   ValidadorMinhasTarefasRoute: typeof ValidadorMinhasTarefasRoute
   ValidadorPerfilRoute: typeof ValidadorPerfilRoute
@@ -619,6 +660,7 @@ interface ValidadorRouteChildren {
 }
 
 const ValidadorRouteChildren: ValidadorRouteChildren = {
+  ValidadorConexoesRoute: ValidadorConexoesRoute,
   ValidadorGanhosRoute: ValidadorGanhosRoute,
   ValidadorMinhasTarefasRoute: ValidadorMinhasTarefasRoute,
   ValidadorPerfilRoute: ValidadorPerfilRoute,
@@ -638,6 +680,7 @@ const rootRouteChildren: RootRouteChildren = {
   CadastroRoute: CadastroRouteWithChildren,
   EntrarRoute: EntrarRoute,
   ValidadorRoute: ValidadorRouteWithChildren,
+  ApiPublicSocialRedeRetornoRoute: ApiPublicSocialRedeRetornoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
