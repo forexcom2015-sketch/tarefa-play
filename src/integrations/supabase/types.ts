@@ -22,6 +22,7 @@ export type Database = {
           usuario_id: string
           versao: string
         }
+        ComputedFields: never
         Insert: {
           aceito_em?: string
           id?: string
@@ -47,6 +48,7 @@ export type Database = {
           id: number
           usuario_id: string | null
         }
+        ComputedFields: never
         Insert: {
           acao: string
           criado_em?: string
@@ -71,7 +73,7 @@ export type Database = {
           compraria: string
           criado_em: string
           id: string
-          interacoes: Json
+          interacoes: NonNullable<Json>
           nota_divulgacao: number
           nota_preco: number
           nota_produto: number
@@ -79,12 +81,13 @@ export type Database = {
           tempo_tela_segundos: number
           validador_id: string
         }
+        ComputedFields: never
         Insert: {
           comentario: string
           compraria: string
           criado_em?: string
           id?: string
-          interacoes?: Json
+          interacoes?: NonNullable<Json>
           nota_divulgacao: number
           nota_preco: number
           nota_produto: number
@@ -97,7 +100,7 @@ export type Database = {
           compraria?: string
           criado_em?: string
           id?: string
-          interacoes?: Json
+          interacoes?: NonNullable<Json>
           nota_divulgacao?: number
           nota_preco?: number
           nota_produto?: number
@@ -129,6 +132,7 @@ export type Database = {
           status: string
           validador_id: string
         }
+        ComputedFields: never
         Insert: {
           atualizado_em?: string
           contestado?: boolean
@@ -166,6 +170,7 @@ export type Database = {
           tipo_produto: string
           usuario_id: string
         }
+        ComputedFields: never
         Insert: {
           atualizado_em?: string
           maior_de_18?: boolean
@@ -193,6 +198,7 @@ export type Database = {
           telefone_verificado: boolean
           usuario_id: string
         }
+        ComputedFields: never
         Insert: {
           atualizado_em?: string
           consentimento_lgpd_interesses?: boolean
@@ -219,6 +225,7 @@ export type Database = {
           nome: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           criado_em?: string
@@ -242,6 +249,7 @@ export type Database = {
           id: string
           usuario_id: string
         }
+        ComputedFields: never
         Insert: {
           codigo_indicacao?: string
           criado_em?: string
@@ -263,6 +271,7 @@ export type Database = {
           id: string
           nome: string
         }
+        ComputedFields: never
         Insert: {
           ativa?: boolean
           criado_em?: string
@@ -292,6 +301,7 @@ export type Database = {
           resposta_anunciante: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           atualizado_em?: string
           criado_em?: string
@@ -337,6 +347,7 @@ export type Database = {
           descricao: string | null
           valor: string
         }
+        ComputedFields: never
         Insert: {
           atualizado_em?: string
           chave: string
@@ -362,13 +373,14 @@ export type Database = {
           titular_nome: string
           usuario_id: string
         }
+        ComputedFields: never
         Insert: {
           aprovado?: boolean
           atualizado_em?: string
           chave: string
           tipo_chave: string
           titular_cpf: string
-          titular_cpf_normalizado?: string | null
+          titular_cpf_normalizado?: never
           titular_nome: string
           usuario_id: string
         }
@@ -378,7 +390,7 @@ export type Database = {
           chave?: string
           tipo_chave?: string
           titular_cpf?: string
-          titular_cpf_normalizado?: string | null
+          titular_cpf_normalizado?: never
           titular_nome?: string
           usuario_id?: string
         }
@@ -397,6 +409,7 @@ export type Database = {
           status: string
           usuario_id: string
         }
+        ComputedFields: never
         Insert: {
           atualizado_em?: string
           canal: string
@@ -435,6 +448,7 @@ export type Database = {
           texto: string
           validador_id: string
         }
+        ComputedFields: never
         Insert: {
           atualizado_em?: string
           bloqueio_id: string
@@ -475,17 +489,18 @@ export type Database = {
           tipo_documento: string
           usuario_id: string
         }
+        ComputedFields: never
         Insert: {
           criado_em?: string
           documento: string
-          documento_normalizado?: string | null
+          documento_normalizado?: never
           tipo_documento: string
           usuario_id: string
         }
         Update: {
           criado_em?: string
           documento?: string
-          documento_normalizado?: string | null
+          documento_normalizado?: never
           tipo_documento?: string
           usuario_id?: string
         }
@@ -504,6 +519,7 @@ export type Database = {
           validada_em: string | null
           validador_id: string
         }
+        ComputedFields: never
         Insert: {
           atualizado_em?: string
           criado_em?: string
@@ -546,6 +562,7 @@ export type Database = {
           habilitacao_id: string
           validador_id: string
         }
+        ComputedFields: never
         Insert: {
           canal_id: string
           contabilizada_em?: string
@@ -587,6 +604,7 @@ export type Database = {
           indicador_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           bonus_percentual?: number
           codigo_indicacao: string
@@ -613,6 +631,7 @@ export type Database = {
           criado_em: string
           usuario_id: string
         }
+        ComputedFields: never
         Insert: {
           categoria_id: string
           criado_em?: string
@@ -645,6 +664,7 @@ export type Database = {
           tipo: string
           valor: number
         }
+        ComputedFields: never
         Insert: {
           carteira_id: string
           criado_em?: string
@@ -707,6 +727,7 @@ export type Database = {
           ordem: number
           tarefas_validas_minimas: number
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           criado_em?: string
@@ -733,6 +754,7 @@ export type Database = {
           nome: string
           telefone: string | null
         }
+        ComputedFields: never
         Insert: {
           atualizado_em?: string
           criado_em?: string
@@ -762,12 +784,13 @@ export type Database = {
           oferta: string
           preco: number
           produto_eh_curso: boolean
-          publico_alvo: Json
+          publico_alvo: NonNullable<Json>
           restricao_id: string | null
           revisao_admin_pendente: boolean
           status: string
           versao: number
         }
+        ComputedFields: never
         Insert: {
           anunciante_id: string
           atualizado_em?: string
@@ -780,7 +803,7 @@ export type Database = {
           oferta: string
           preco?: number
           produto_eh_curso?: boolean
-          publico_alvo?: Json
+          publico_alvo?: NonNullable<Json>
           restricao_id?: string | null
           revisao_admin_pendente?: boolean
           status?: string
@@ -798,7 +821,7 @@ export type Database = {
           oferta?: string
           preco?: number
           produto_eh_curso?: boolean
-          publico_alvo?: Json
+          publico_alvo?: NonNullable<Json>
           restricao_id?: string | null
           revisao_admin_pendente?: boolean
           status?: string
@@ -833,6 +856,7 @@ export type Database = {
           tipo_destino_id: string
           tipo_origem_id: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           atualizado_em?: string
@@ -882,6 +906,7 @@ export type Database = {
           id: string
           nome: string
         }
+        ComputedFields: never
         Insert: {
           ativa?: boolean
           atualizado_em?: string
@@ -913,6 +938,7 @@ export type Database = {
           status: string
           valor_reservado: number
         }
+        ComputedFields: never
         Insert: {
           atualizado_em?: string
           criado_em?: string
@@ -954,6 +980,7 @@ export type Database = {
           status: string
           valor: number
         }
+        ComputedFields: never
         Insert: {
           carteira_id: string
           id?: string
@@ -1030,6 +1057,7 @@ export type Database = {
           vagas_ocupadas: number
           valor_reservado: number
         }
+        ComputedFields: never
         Insert: {
           atualizado_em?: string
           categoria_id: string
@@ -1100,6 +1128,7 @@ export type Database = {
           nome: string
           valor_validador: number
         }
+        ComputedFields: never
         Insert: {
           acao: string
           ativo?: boolean
@@ -1145,6 +1174,7 @@ export type Database = {
           tentativas: number
           usado_em: string | null
         }
+        ComputedFields: never
         Insert: {
           atualizado_em?: string
           criado_em?: string
@@ -1185,6 +1215,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -1209,6 +1240,7 @@ export type Database = {
           tarefas_concluidas: number
           validador_id: string
         }
+        ComputedFields: never
         Insert: {
           atualizado_em?: string
           canal_id: string
@@ -1251,6 +1283,7 @@ export type Database = {
           titulo: string
           verificado_em: string
         }
+        ComputedFields: never
         Insert: {
           criado_em?: string
           id?: string
@@ -1279,6 +1312,7 @@ export type Database = {
           saldo: number | null
           usuario_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       saldo_pendente: {
@@ -1287,6 +1321,7 @@ export type Database = {
           saldo: number | null
           usuario_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       saldo_reservado: {
@@ -1295,6 +1330,7 @@ export type Database = {
           saldo: number | null
           usuario_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
@@ -1363,7 +1399,10 @@ export type Database = {
         Args: { p_categoria_id: string }
         Returns: number
       }
-      executar_verificacoes_seguranca: { Args: never; Returns: undefined }
+      executar_verificacoes_seguranca: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       gerar_tokens_tarefa: {
         Args: { p_tarefa_id: string }
         Returns: {
@@ -1386,7 +1425,7 @@ export type Database = {
         }[]
       }
       listar_chamados_token_anunciante: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           chamado_id: string
           evidencia: string
@@ -1414,10 +1453,16 @@ export type Database = {
         Args: { p_tarefa_id: string }
         Returns: undefined
       }
-      obter_bloqueio_validador_fase9: { Args: never; Returns: Json }
-      obter_dados_admin_fase9: { Args: never; Returns: Json }
+      obter_bloqueio_validador_fase9: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      obter_dados_admin_fase9: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       obter_ou_criar_carteira: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           codigo_indicacao: string
           criado_em: string
@@ -1431,7 +1476,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
-      obter_pacote_validacao_minimo: { Args: never; Returns: number }
+      obter_pacote_validacao_minimo: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       obter_resultado_validacao: {
         Args: { p_rodada_id: string }
         Returns: {
@@ -1447,9 +1495,9 @@ export type Database = {
           total_avaliacoes: number
         }[]
       }
-      obter_saque_minimo: { Args: never; Returns: number }
+      obter_saque_minimo: { Args: Record<PropertyKey, never>; Returns: number }
       obter_status_liberacao_fase9: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           canal: string
           creditos_disponiveis: number
@@ -1482,13 +1530,22 @@ export type Database = {
         }
         Returns: number
       }
-      processar_bloqueios_diarios: { Args: never; Returns: number }
-      processar_bloqueios_habilitacoes_expiradas: {
-        Args: never
+      processar_bloqueios_diarios: {
+        Args: Record<PropertyKey, never>
         Returns: number
       }
-      processar_chamados_token_expirados: { Args: never; Returns: number }
-      processar_habilitacoes_expiradas: { Args: never; Returns: number }
+      processar_bloqueios_habilitacoes_expiradas: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      processar_chamados_token_expirados: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      processar_habilitacoes_expiradas: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       registrar_indicacao: { Args: { p_codigo: string }; Returns: string }
       reservar_pacote: {
         Args: { p_referencia_id?: string; p_valor: number }
