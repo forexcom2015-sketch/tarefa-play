@@ -67,6 +67,40 @@ export type Database = {
         }
         Relationships: []
       }
+      autorizacoes_sociais_oauth: {
+        Row: {
+          atualizado_em: string
+          criado_em: string
+          estado_hash: string
+          expira_em: string
+          origem: string
+          rede: string
+          usuario_id: string
+          verificador_cifrado: string
+        }
+        ComputedFields: never
+        Insert: {
+          atualizado_em?: string
+          criado_em?: string
+          estado_hash: string
+          expira_em: string
+          origem: string
+          rede: string
+          usuario_id: string
+          verificador_cifrado: string
+        }
+        Update: {
+          atualizado_em?: string
+          criado_em?: string
+          estado_hash?: string
+          expira_em?: string
+          origem?: string
+          rede?: string
+          usuario_id?: string
+          verificador_cifrado?: string
+        }
+        Relationships: []
+      }
       avaliacoes: {
         Row: {
           comentario: string
@@ -339,6 +373,40 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      conexoes_sociais_oauth: {
+        Row: {
+          atualizado_em: string
+          conta_id: string
+          conta_nome: string
+          credencial_cifrada: string
+          criado_em: string
+          expira_em: string
+          rede: string
+          usuario_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          atualizado_em?: string
+          conta_id: string
+          conta_nome: string
+          credencial_cifrada: string
+          criado_em?: string
+          expira_em: string
+          rede: string
+          usuario_id: string
+        }
+        Update: {
+          atualizado_em?: string
+          conta_id?: string
+          conta_nome?: string
+          credencial_cifrada?: string
+          criado_em?: string
+          expira_em?: string
+          rede?: string
+          usuario_id?: string
+        }
+        Relationships: []
       }
       configuracoes: {
         Row: {
