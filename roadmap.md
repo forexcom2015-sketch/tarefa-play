@@ -23,6 +23,6 @@
 
 # Conexões sociais do Validador
 
-- [ ] Preparar autorização individual de consulta para Instagram, Facebook e YouTube, sem alterar login e cadastro.
-- [ ] Validar proteção das credenciais e retorno de autorização.
+- [x] Preparar autorização individual de consulta para Instagram, Facebook e YouTube, sem alterar login e cadastro.
+- [x] Validar proteção das credenciais e retorno de autorização; 18 testes passaram e a tela foi conferida com login real no computador e celular.
 - [ ] Ativar e testar consultas reais após configurar credenciais e aprovações da Meta e Google (aguarda o usuário).

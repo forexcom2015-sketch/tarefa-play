@@ -104,7 +104,10 @@ export const trocarCodigoSocial = createServerOnlyFn(
           ? "https://api.instagram.com/oauth/access_token"
           : `https://graph.facebook.com/${config.version}/oauth/access_token`;
     const raw = await consultar(endpoint, { method: "POST", body });
-    const token = tokenSchema.parse(raw);
+    const parsedToken = tokenSchema.safeParse(raw);
+    if (!parsedToken.success)
+      throw new Error("A rede retornou uma autorização inválida. Tente novamente.");
+    const token = parsedToken.data;
     const perfil = await perfilSocial(rede, config, token.access_token);
     return {
       token: token.access_token,
