@@ -26,3 +26,9 @@
 - [x] Preparar autorização individual de consulta para Instagram, Facebook e YouTube, sem alterar login e cadastro.
 - [x] Validar proteção das credenciais e retorno de autorização; 18 testes passaram e a tela foi conferida com login real no computador e celular.
 - [ ] Ativar e testar consultas reais após configurar credenciais e aprovações da Meta e Google (aguarda o usuário).
+
+# Publicação e Instagram profissional
+
+- [x] Solicitar publicação da versão atual do app (publicação agendada; conclusão ainda não confirmada).
+- [ ] Criar o aplicativo Meta com Instagram Login e configurar credenciais reais (depende de acesso do proprietário ao Meta for Developers).
+- [ ] Obter acesso avançado da Meta e validar conexão individual de conta profissional real (depende das credenciais, aprovação Meta e consentimento de um Validador).
