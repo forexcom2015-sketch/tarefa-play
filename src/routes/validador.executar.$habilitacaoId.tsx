@@ -4,6 +4,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { assinarCriativo } from "@/lib/criativos";
 import { metadadosPagina } from "@/lib/seo";
+import { PublicacaoInterna } from "@/components/PublicacaoInterna";
+import { houveInteracao, novasInteracoes } from "@/lib/interacoes-internas";
 
 type Tarefa = {
   habilitacao_id: string;
@@ -35,7 +37,7 @@ function ExecutarValidacao() {
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState("");
   const [mensagem, setMensagem] = useState("");
-  const [interacoes, setInteracoes] = useState({ curtir: false, deslike: false, comentar: false, compartilhar: false });
+  const [interacoes, setInteracoes] = useState(novasInteracoes);
   const [iniciouEm, setIniciouEm] = useState<number | null>(null);
   const [compraria, setCompraria] = useState("");
   const [notaProduto, setNotaProduto] = useState("");
@@ -71,14 +73,10 @@ function ExecutarValidacao() {
     return () => { ativo = false; };
   }, [habilitacaoId]);
 
-  function alternar(nome: keyof typeof interacoes) {
-    setInteracoes((atual) => ({ ...atual, [nome]: !atual[nome] }));
-  }
-
-  const interagiu = Object.values(interacoes).some(Boolean);
-  const tempoTela = iniciouEm ? Math.floor((Date.now() - iniciouEm) / 1000) : 0;
+  const interagiu = houveInteracao(interacoes);
 
   async function enviar() {
+    const tempoTela = iniciouEm ? Math.floor((Date.now() - iniciouEm) / 1000) : 0;
     setErro("");
     setMensagem("");
     if (!interagiu) { setErro("Faça pelo menos uma interação com o conteúdo antes de responder."); return; }
@@ -117,28 +115,7 @@ function ExecutarValidacao() {
       </header>
       {erro && <p role="alert" className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">{erro}</p>}
 
-      <article className="overflow-hidden rounded-xl border border-border bg-card">
-        <img src={tarefa.imagem_url} alt="Criativo da publicação" className="max-h-80 w-full object-cover" />
-        <div className="space-y-4 p-4 sm:p-6">
-          <p className="whitespace-pre-wrap text-sm text-foreground">{tarefa.legenda}</p>
-          <div className="grid gap-3 rounded-lg bg-muted p-3 text-sm sm:grid-cols-2">
-            <div><span className="text-muted-foreground">Preço</span><p className="font-semibold text-foreground">R$ {Number(tarefa.preco).toFixed(2).replace(".", ",")}</p></div>
-            <div><span className="text-muted-foreground">Oferta</span><p className="font-semibold text-foreground">{tarefa.oferta}</p></div>
-          </div>
-
-          <div>
-            <h3 className="font-semibold text-foreground">Interaja com o conteúdo</h3>
-            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {([
-                ["curtir", "Curtir"],
-                ["deslike", "Deslike"],
-                ["comentar", "Comentar"],
-                ["compartilhar", "Compartilhar"],
-              ] as const).map(([key, label]) => (
-                <Button key={key} type="button" variant={interacoes[key] ? "default" : "outline"} onClick={() => alternar(key)}>{label}</Button>
-              ))}
-            </div>
-          </div>
+      <PublicacaoInterna imagem={tarefa.imagem_url} legenda={tarefa.legenda} oferta={tarefa.oferta} preco={tarefa.preco} categoria={tarefa.categoria_nome} interacoes={interacoes} alterar={setInteracoes} />
 
           <div className="space-y-4 border-t border-border pt-4">
             <h3 className="font-semibold text-foreground">Questionário</h3>
@@ -168,8 +145,6 @@ function ExecutarValidacao() {
           </div>
 
           <Button className="w-full" disabled={enviando} onClick={() => void enviar()}>{enviando ? "Enviando..." : "Enviar avaliação"}</Button>
-        </div>
-      </article>
     </section>
   );
 }

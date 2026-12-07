@@ -36,3 +36,4 @@ use the editor.
 - Social account connections use independent read-only OAuth server functions with validator-role checks, encrypted server-only tokens bound to user/provider, and atomically consumed expiring state; they never replace signup, approval or app login.
 - Social OAuth redirect origins are explicitly allowlisted; update that list when domains change to prevent authorization-code redirect abuse.
 - The Instagram activation screen reuses the existing social status query and separates local configuration from externally verified Meta approval; credentials alone do not prove approval or successful publication reads.
+- Private evaluation post interactions are client-controlled simulations; comments, mentions and share recipients are submitted in the existing evaluation JSON, never to social APIs or other users.
