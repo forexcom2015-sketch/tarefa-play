@@ -32,3 +32,9 @@
 - [x] Solicitar publicação da versão atual do app (publicação agendada; conclusão ainda não confirmada).
 - [ ] Criar o aplicativo Meta com Instagram Login e configurar credenciais reais (depende de acesso do proprietário ao Meta for Developers).
 - [ ] Obter acesso avançado da Meta e validar conexão individual de conta profissional real (depende das credenciais, aprovação Meta e consentimento de um Validador).
+
+# Estado da conexão Instagram
+
+- [x] Adicionar tela no Perfil e em Contas conectadas com o estado existente e etapas de ativação, sem presumir aprovação da Meta.
+- [x] Verificar proteção de acesso em computador e celular e executar testes da atualização e conexões sociais.
+- [ ] Testar a nova tela com sessão real de Validador (a ferramenta não fornece sessão para este Supabase externo; conexão real também depende das credenciais e aprovação Meta).

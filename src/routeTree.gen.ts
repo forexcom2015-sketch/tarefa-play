@@ -30,6 +30,7 @@ import { Route as CadastroCompletarRouteImport } from './routes/cadastro.complet
 import { Route as ValidadorIndexRouteImport } from './routes/validador.index'
 import { Route as ValidadorConexoesRouteImport } from './routes/validador.conexoes'
 import { Route as ValidadorGanhosRouteImport } from './routes/validador.ganhos'
+import { Route as ValidadorInstagramRouteImport } from './routes/validador.instagram'
 import { Route as ValidadorMinhasTarefasRouteImport } from './routes/validador.minhas-tarefas'
 import { Route as ValidadorPerfilRouteImport } from './routes/validador.perfil'
 import { Route as AnuncianteCriarFacebookRouteImport } from './routes/anunciante.criar.facebook'
@@ -144,6 +145,11 @@ const ValidadorGanhosRoute = ValidadorGanhosRouteImport.update({
   path: '/ganhos',
   getParentRoute: () => ValidadorRoute,
 } as any)
+const ValidadorInstagramRoute = ValidadorInstagramRouteImport.update({
+  id: '/instagram',
+  path: '/instagram',
+  getParentRoute: () => ValidadorRoute,
+} as any)
 const ValidadorMinhasTarefasRoute = ValidadorMinhasTarefasRouteImport.update({
   id: '/minhas-tarefas',
   path: '/minhas-tarefas',
@@ -208,6 +214,7 @@ export interface FileRoutesByFullPath {
   '/cadastro/completar': typeof CadastroCompletarRoute
   '/validador/conexoes': typeof ValidadorConexoesRoute
   '/validador/ganhos': typeof ValidadorGanhosRoute
+  '/validador/instagram': typeof ValidadorInstagramRoute
   '/validador/minhas-tarefas': typeof ValidadorMinhasTarefasRoute
   '/validador/perfil': typeof ValidadorPerfilRoute
   '/admin/': typeof AdminIndexRoute
@@ -236,6 +243,7 @@ export interface FileRoutesByTo {
   '/cadastro/completar': typeof CadastroCompletarRoute
   '/validador/conexoes': typeof ValidadorConexoesRoute
   '/validador/ganhos': typeof ValidadorGanhosRoute
+  '/validador/instagram': typeof ValidadorInstagramRoute
   '/validador/minhas-tarefas': typeof ValidadorMinhasTarefasRoute
   '/validador/perfil': typeof ValidadorPerfilRoute
   '/admin': typeof AdminIndexRoute
@@ -268,6 +276,7 @@ export interface FileRoutesById {
   '/cadastro/completar': typeof CadastroCompletarRoute
   '/validador/conexoes': typeof ValidadorConexoesRoute
   '/validador/ganhos': typeof ValidadorGanhosRoute
+  '/validador/instagram': typeof ValidadorInstagramRoute
   '/validador/minhas-tarefas': typeof ValidadorMinhasTarefasRoute
   '/validador/perfil': typeof ValidadorPerfilRoute
   '/admin/': typeof AdminIndexRoute
@@ -301,6 +310,7 @@ export interface FileRouteTypes {
     | '/cadastro/completar'
     | '/validador/conexoes'
     | '/validador/ganhos'
+    | '/validador/instagram'
     | '/validador/minhas-tarefas'
     | '/validador/perfil'
     | '/admin/'
@@ -329,6 +339,7 @@ export interface FileRouteTypes {
     | '/cadastro/completar'
     | '/validador/conexoes'
     | '/validador/ganhos'
+    | '/validador/instagram'
     | '/validador/minhas-tarefas'
     | '/validador/perfil'
     | '/admin'
@@ -360,6 +371,7 @@ export interface FileRouteTypes {
     | '/cadastro/completar'
     | '/validador/conexoes'
     | '/validador/ganhos'
+    | '/validador/instagram'
     | '/validador/minhas-tarefas'
     | '/validador/perfil'
     | '/admin/'
@@ -532,6 +544,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ValidadorGanhosRouteImport
       parentRoute: typeof ValidadorRoute
     }
+    '/validador/instagram': {
+      id: '/validador/instagram'
+      path: '/instagram'
+      fullPath: '/validador/instagram'
+      preLoaderRoute: typeof ValidadorInstagramRouteImport
+      parentRoute: typeof ValidadorRoute
+    }
     '/validador/minhas-tarefas': {
       id: '/validador/minhas-tarefas'
       path: '/minhas-tarefas'
@@ -652,6 +671,7 @@ const CadastroRouteWithChildren = CadastroRoute._addFileChildren(
 interface ValidadorRouteChildren {
   ValidadorConexoesRoute: typeof ValidadorConexoesRoute
   ValidadorGanhosRoute: typeof ValidadorGanhosRoute
+  ValidadorInstagramRoute: typeof ValidadorInstagramRoute
   ValidadorMinhasTarefasRoute: typeof ValidadorMinhasTarefasRoute
   ValidadorPerfilRoute: typeof ValidadorPerfilRoute
   ValidadorIndexRoute: typeof ValidadorIndexRoute
@@ -662,6 +682,7 @@ interface ValidadorRouteChildren {
 const ValidadorRouteChildren: ValidadorRouteChildren = {
   ValidadorConexoesRoute: ValidadorConexoesRoute,
   ValidadorGanhosRoute: ValidadorGanhosRoute,
+  ValidadorInstagramRoute: ValidadorInstagramRoute,
   ValidadorMinhasTarefasRoute: ValidadorMinhasTarefasRoute,
   ValidadorPerfilRoute: ValidadorPerfilRoute,
   ValidadorIndexRoute: ValidadorIndexRoute,

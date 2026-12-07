@@ -35,3 +35,4 @@ use the editor.
 - AI-powered admin analysis uses `createServerFn` with `requireSupabaseAuth` plus an explicit `user_roles` admin check; AI Gateway calls live in server-only helpers and return validated structured output, because route guards alone do not protect server functions.
 - Social account connections use independent read-only OAuth server functions with validator-role checks, encrypted server-only tokens bound to user/provider, and atomically consumed expiring state; they never replace signup, approval or app login.
 - Social OAuth redirect origins are explicitly allowlisted; update that list when domains change to prevent authorization-code redirect abuse.
+- The Instagram activation screen reuses the existing social status query and separates local configuration from externally verified Meta approval; credentials alone do not prove approval or successful publication reads.

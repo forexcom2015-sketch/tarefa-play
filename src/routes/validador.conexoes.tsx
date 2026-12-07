@@ -107,6 +107,9 @@ function ConexoesValidador() {
         </Link>
       </Button>
       <h2 className="text-xl font-bold text-foreground">Contas conectadas</h2>
+      <Button asChild variant="outline" size="sm">
+        <Link to="/validador/instagram"><Instagram className="h-4 w-4" />Estado e ativação do Instagram</Link>
+      </Button>
       {erro && (
         <p role="alert" className="text-sm text-destructive">
           {erro}
