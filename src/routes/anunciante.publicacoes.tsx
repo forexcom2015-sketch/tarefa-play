@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { metadadosPagina } from "@/lib/seo";
+import { PublicacaoInterna } from "@/components/PublicacaoInterna";
+import { novasInteracoes } from "@/lib/interacoes-internas";
 
 type Categoria = { id: string; nome: string };
 type Restricao = { id: string; nome: string; descricao: string; exige_revisao: boolean };
@@ -41,6 +43,15 @@ function PublicacoesAnunciante() {
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
   const [mensagem, setMensagem] = useState("");
+  const [imagemPrevia, setImagemPrevia] = useState("");
+  const [interacoesPrevia, setInteracoesPrevia] = useState(novasInteracoes);
+
+  useEffect(() => {
+    if (!arquivo) { setImagemPrevia(""); return; }
+    const url = URL.createObjectURL(arquivo);
+    setImagemPrevia(url);
+    return () => URL.revokeObjectURL(url);
+  }, [arquivo]);
 
   const carregar = useCallback(async () => {
     setCarregando(true);
@@ -151,7 +162,7 @@ function PublicacoesAnunciante() {
       {mensagem && <p role="status" className="rounded-md border border-border bg-muted p-3 text-sm text-foreground">{mensagem}</p>}
 
       {criando && (
-        <article className="space-y-4 rounded-xl border border-border bg-card p-4 sm:p-6">
+        <section className="space-y-4 border-y border-border py-5">
           <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold text-foreground">Nova publicação · Etapa {etapa} de 4</h3><span className="text-xs text-muted-foreground">Rascunho até a contratação</span></div>
           <div className="grid grid-cols-4 gap-1" aria-label="Progresso do formulário">{[1,2,3,4].map((n) => <div key={n} className={`h-1.5 rounded-full ${n <= etapa ? "bg-primary" : "bg-muted"}`} />)}</div>
 
@@ -201,6 +212,7 @@ function PublicacoesAnunciante() {
 
           {etapa === 4 && <div className="space-y-3 text-sm">
             <h4 className="font-semibold text-foreground">Revise antes de salvar</h4>
+            {imagemPrevia && <div className="max-w-sm"><PublicacaoInterna imagem={imagemPrevia} legenda={form.legenda} preco={form.preco} oferta={form.oferta} categoria={categorias.find((c) => c.id === form.categoriaId)?.nome ?? "Publicação"} interacoes={interacoesPrevia} alterar={setInteracoesPrevia} /><p className="mt-2 text-xs text-muted-foreground">Prévia do Anunciante · estas interações não são avaliações salvas.</p></div>}
             <dl className="grid gap-2 sm:grid-cols-2">
               <div><dt className="text-muted-foreground">Categoria</dt><dd className="font-medium text-foreground">{categorias.find((c) => c.id === form.categoriaId)?.nome}</dd></div>
               <div><dt className="text-muted-foreground">Público-alvo</dt><dd className="font-medium text-foreground">{form.idadeMin}–{form.idadeMax} anos · {form.regiao}</dd></div>
@@ -216,7 +228,7 @@ function PublicacoesAnunciante() {
             <Button variant="outline" disabled={etapa === 1 || salvando} onClick={() => setEtapa((v) => Math.max(1, v - 1))}>Voltar</Button>
             {etapa < 4 ? <Button disabled={salvando} onClick={() => { if (validarEtapa(etapa)) setEtapa((v) => v + 1); }}>Continuar</Button> : <Button disabled={salvando} onClick={() => void salvarRascunho()}>{salvando ? "Salvando..." : "Salvar como rascunho"}</Button>}
           </div>
-        </article>
+        </section>
       )}
 
       <div className="space-y-3">
@@ -228,7 +240,7 @@ function PublicacoesAnunciante() {
               <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{p.legenda}</p>
               <p className="mt-1 text-xs text-muted-foreground">{moeda(p.preco)}{p.revisao_admin_pendente ? " · Aguardando revisão do Admin" : ""}</p>
             </div>
-            <Button variant="outline" size="sm" disabled={salvando} onClick={() => void duplicar(p.id)}>Duplicar como nova versão</Button>
+            <div className="flex shrink-0 flex-wrap gap-2"><Button asChild size="sm"><Link to="/anunciante/resultados/$publicacaoId" params={{ publicacaoId: p.id }}>Resultados e análise</Link></Button><Button variant="outline" size="sm" disabled={salvando} onClick={() => void duplicar(p.id)}>Duplicar como nova versão</Button></div>
           </article>
         ))}
       </div>

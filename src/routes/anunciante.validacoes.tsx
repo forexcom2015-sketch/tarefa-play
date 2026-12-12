@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { metadadosPagina } from "@/lib/seo";
@@ -109,6 +109,7 @@ function ValidacoesAnunciante() {
         {rodadas.length === 0 ? <p className="rounded-xl border border-dashed border-border p-5 text-sm text-muted-foreground">Nenhuma rodada contratada até o momento.</p> : rodadas.map((r) => {
           const resultado = resultados[r.id];
           return <article key={r.id} className="space-y-3 rounded-lg border border-border bg-card p-4 text-sm">
+            <Button asChild variant="outline" size="sm"><Link to="/anunciante/resultados/$publicacaoId" params={{ publicacaoId: r.publicacao_id }} search={{ rodadaId: r.id }}>Interações, comentários e IA</Link></Button>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div><p className="font-semibold text-foreground">Rodada {r.id.slice(0,8)}</p><p className="text-muted-foreground">{r.quantidade_concluida} de {r.quantidade_contratada} concluídas</p></div>
               <div className="text-right"><p className="font-semibold text-foreground">{moeda(r.valor_reservado)}</p><p className="text-xs text-muted-foreground">{r.status === "em_andamento" ? "Em andamento" : r.status}</p></div>

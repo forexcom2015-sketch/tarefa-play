@@ -39,6 +39,52 @@ export type Database = {
         }
         Relationships: []
       }
+      analises_publicacao: {
+        Row: {
+          atualizado_em: string
+          criado_em: string
+          publicacao_id: string
+          resultado: Json | null
+          rodada_id: string
+          status: string
+          total_avaliacoes: number
+        }
+        ComputedFields: never
+        Insert: {
+          atualizado_em?: string
+          criado_em?: string
+          publicacao_id: string
+          resultado?: Json | null
+          rodada_id: string
+          status?: string
+          total_avaliacoes: number
+        }
+        Update: {
+          atualizado_em?: string
+          criado_em?: string
+          publicacao_id?: string
+          resultado?: Json | null
+          rodada_id?: string
+          status?: string
+          total_avaliacoes?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "analises_publicacao_publicacao_id_fkey"
+            columns: ["publicacao_id"]
+            isOneToOne: false
+            referencedRelation: "publicacoes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "analises_publicacao_rodada_id_fkey"
+            columns: ["rodada_id"]
+            isOneToOne: true
+            referencedRelation: "rodadas_validacao"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       auditoria: {
         Row: {
           acao: string

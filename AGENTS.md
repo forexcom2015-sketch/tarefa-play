@@ -37,3 +37,4 @@ use the editor.
 - Social OAuth redirect origins are explicitly allowlisted; update that list when domains change to prevent authorization-code redirect abuse.
 - The Instagram activation screen reuses the existing social status query and separates local configuration from externally verified Meta approval; credentials alone do not prove approval or successful publication reads.
 - Private evaluation post interactions are client-controlled simulations; comments, mentions and share recipients are submitted in the existing evaluation JSON, never to social APIs or other users.
+- Advertiser results and AI verify the caller's advertiser role, publication ownership and existing result-release RPC before reading private evaluations with the privileged client; AI sees anonymized text and persists a per-round snapshot with an atomic processing claim to prevent concurrent billing.

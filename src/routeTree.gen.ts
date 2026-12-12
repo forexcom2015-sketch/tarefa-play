@@ -36,6 +36,7 @@ import { Route as ValidadorPerfilRouteImport } from './routes/validador.perfil'
 import { Route as AnuncianteCriarFacebookRouteImport } from './routes/anunciante.criar.facebook'
 import { Route as AnuncianteCriarInstagramRouteImport } from './routes/anunciante.criar.instagram'
 import { Route as AnuncianteCriarYoutubeRouteImport } from './routes/anunciante.criar.youtube'
+import { Route as AnuncianteResultadosPublicacaoIdRouteImport } from './routes/anunciante.resultados.$publicacaoId'
 import { Route as ValidadorExecutarHabilitacaoIdRouteImport } from './routes/validador.executar.$habilitacaoId'
 import { Route as ValidadorTokenHabilitacaoIdRouteImport } from './routes/validador.token.$habilitacaoId'
 import { Route as ApiPublicSocialRedeRetornoRouteImport } from './routes/api.public.social.$rede.retorno'
@@ -176,6 +177,12 @@ const AnuncianteCriarYoutubeRoute = AnuncianteCriarYoutubeRouteImport.update({
   path: '/criar/youtube',
   getParentRoute: () => AnuncianteRoute,
 } as any)
+const AnuncianteResultadosPublicacaoIdRoute =
+  AnuncianteResultadosPublicacaoIdRouteImport.update({
+    id: '/resultados/$publicacaoId',
+    path: '/resultados/$publicacaoId',
+    getParentRoute: () => AnuncianteRoute,
+  } as any)
 const ValidadorExecutarHabilitacaoIdRoute =
   ValidadorExecutarHabilitacaoIdRouteImport.update({
     id: '/executar/$habilitacaoId',
@@ -223,6 +230,7 @@ export interface FileRoutesByFullPath {
   '/anunciante/criar/facebook': typeof AnuncianteCriarFacebookRoute
   '/anunciante/criar/instagram': typeof AnuncianteCriarInstagramRoute
   '/anunciante/criar/youtube': typeof AnuncianteCriarYoutubeRoute
+  '/anunciante/resultados/$publicacaoId': typeof AnuncianteResultadosPublicacaoIdRoute
   '/validador/executar/$habilitacaoId': typeof ValidadorExecutarHabilitacaoIdRoute
   '/validador/token/$habilitacaoId': typeof ValidadorTokenHabilitacaoIdRoute
   '/api/public/social/$rede/retorno': typeof ApiPublicSocialRedeRetornoRoute
@@ -252,6 +260,7 @@ export interface FileRoutesByTo {
   '/anunciante/criar/facebook': typeof AnuncianteCriarFacebookRoute
   '/anunciante/criar/instagram': typeof AnuncianteCriarInstagramRoute
   '/anunciante/criar/youtube': typeof AnuncianteCriarYoutubeRoute
+  '/anunciante/resultados/$publicacaoId': typeof AnuncianteResultadosPublicacaoIdRoute
   '/validador/executar/$habilitacaoId': typeof ValidadorExecutarHabilitacaoIdRoute
   '/validador/token/$habilitacaoId': typeof ValidadorTokenHabilitacaoIdRoute
   '/api/public/social/$rede/retorno': typeof ApiPublicSocialRedeRetornoRoute
@@ -285,6 +294,7 @@ export interface FileRoutesById {
   '/anunciante/criar/facebook': typeof AnuncianteCriarFacebookRoute
   '/anunciante/criar/instagram': typeof AnuncianteCriarInstagramRoute
   '/anunciante/criar/youtube': typeof AnuncianteCriarYoutubeRoute
+  '/anunciante/resultados/$publicacaoId': typeof AnuncianteResultadosPublicacaoIdRoute
   '/validador/executar/$habilitacaoId': typeof ValidadorExecutarHabilitacaoIdRoute
   '/validador/token/$habilitacaoId': typeof ValidadorTokenHabilitacaoIdRoute
   '/api/public/social/$rede/retorno': typeof ApiPublicSocialRedeRetornoRoute
@@ -319,6 +329,7 @@ export interface FileRouteTypes {
     | '/anunciante/criar/facebook'
     | '/anunciante/criar/instagram'
     | '/anunciante/criar/youtube'
+    | '/anunciante/resultados/$publicacaoId'
     | '/validador/executar/$habilitacaoId'
     | '/validador/token/$habilitacaoId'
     | '/api/public/social/$rede/retorno'
@@ -348,6 +359,7 @@ export interface FileRouteTypes {
     | '/anunciante/criar/facebook'
     | '/anunciante/criar/instagram'
     | '/anunciante/criar/youtube'
+    | '/anunciante/resultados/$publicacaoId'
     | '/validador/executar/$habilitacaoId'
     | '/validador/token/$habilitacaoId'
     | '/api/public/social/$rede/retorno'
@@ -380,6 +392,7 @@ export interface FileRouteTypes {
     | '/anunciante/criar/facebook'
     | '/anunciante/criar/instagram'
     | '/anunciante/criar/youtube'
+    | '/anunciante/resultados/$publicacaoId'
     | '/validador/executar/$habilitacaoId'
     | '/validador/token/$habilitacaoId'
     | '/api/public/social/$rede/retorno'
@@ -586,6 +599,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AnuncianteCriarYoutubeRouteImport
       parentRoute: typeof AnuncianteRoute
     }
+    '/anunciante/resultados/$publicacaoId': {
+      id: '/anunciante/resultados/$publicacaoId'
+      path: '/resultados/$publicacaoId'
+      fullPath: '/anunciante/resultados/$publicacaoId'
+      preLoaderRoute: typeof AnuncianteResultadosPublicacaoIdRouteImport
+      parentRoute: typeof AnuncianteRoute
+    }
     '/validador/executar/$habilitacaoId': {
       id: '/validador/executar/$habilitacaoId'
       path: '/executar/$habilitacaoId'
@@ -637,6 +657,7 @@ interface AnuncianteRouteChildren {
   AnuncianteCriarFacebookRoute: typeof AnuncianteCriarFacebookRoute
   AnuncianteCriarInstagramRoute: typeof AnuncianteCriarInstagramRoute
   AnuncianteCriarYoutubeRoute: typeof AnuncianteCriarYoutubeRoute
+  AnuncianteResultadosPublicacaoIdRoute: typeof AnuncianteResultadosPublicacaoIdRoute
 }
 
 const AnuncianteRouteChildren: AnuncianteRouteChildren = {
@@ -650,6 +671,7 @@ const AnuncianteRouteChildren: AnuncianteRouteChildren = {
   AnuncianteCriarFacebookRoute: AnuncianteCriarFacebookRoute,
   AnuncianteCriarInstagramRoute: AnuncianteCriarInstagramRoute,
   AnuncianteCriarYoutubeRoute: AnuncianteCriarYoutubeRoute,
+  AnuncianteResultadosPublicacaoIdRoute: AnuncianteResultadosPublicacaoIdRoute,
 }
 
 const AnuncianteRouteWithChildren = AnuncianteRoute._addFileChildren(
