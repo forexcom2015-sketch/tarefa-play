@@ -43,3 +43,10 @@
 
 - [ ] Aplicar os modelos à publicação da avaliação interna e tornar comentários, marcações e controles simulados funcionais.
 - [ ] Preservar o envio da avaliação e testar as interações e o layout em computador e celular.
+
+# Resultados e análise da publicação
+
+- [ ] Conferir criação com imagem e descrição pelo Anunciante e persistência das interações privadas.
+- [ ] Mostrar números, aprovações e comentários das próprias publicações ao Anunciante.
+- [ ] Adicionar análise por IA de comentários positivos e negativos, melhorias e nota da publicação, com acesso restrito ao proprietário.
+- [ ] Testar controles, persistência e análise sem movimentar dinheiro real.

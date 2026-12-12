@@ -22,7 +22,7 @@ describe("Controles da publicação privada", () => {
     fireEvent.click(screen.getByRole("button", { name: "Marcar amigos" }));
     fireEvent.change(screen.getByRole("textbox", { name: "Nomes de usuário" }), { target: { value: "@ana, @bruno" } });
     fireEvent.click(screen.getByRole("button", { name: "Adicionar ao comentário" }));
-    fireEvent.click(screen.getByRole("button", { name: "Publicar", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: /^Publicar$/ }));
     expect(estado().amigos_marcados).toEqual(["ana", "bruno"]);
     fireEvent.click(screen.getByRole("button", { name: "Curtir comentário" }));
     expect(estado().comentarios[0]?.curtido).toBe(true);
@@ -31,14 +31,14 @@ describe("Controles da publicação privada", () => {
   });
   it("registra compartilhamento simulado e alterna curtir e salvar", () => {
     const estado = montar();
-    fireEvent.click(screen.getByRole("button", { name: "Compartilhar", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: /^Compartilhar$/ }));
     fireEvent.change(screen.getByRole("textbox", { name: "Nomes de usuário" }), { target: { value: "@ana" } });
     fireEvent.click(screen.getByRole("button", { name: "Confirmar compartilhamento" }));
     expect(estado().compartilhado_com).toEqual(["ana"]);
     expect(estado().compartilhar).toBe(true);
-    fireEvent.click(screen.getByRole("button", { name: "Curtir", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: /^Curtir$/ }));
     expect(estado().curtir).toBe(true);
-    fireEvent.click(screen.getByRole("button", { name: "Curtir", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: /^Curtir$/ }));
     expect(estado().curtir).toBe(false);
     fireEvent.click(screen.getByRole("button", { name: "Salvar publicação" }));
     expect(estado().salvar).toBe(true);
